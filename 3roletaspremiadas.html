@@ -1,0 +1,177 @@
+<!-- index.html -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head><meta charset="utf-8">
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Raspadinha Premiada</title>
+
+  <!-- CSS -->
+  <link
+    rel="stylesheet"
+    href="css/styles.css"
+  />
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1022268313561008');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1022268313561008&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+
+<body>
+  <!-- =====================================
+       RASPADINHA
+  ====================================== -->
+
+  <div class="scratch-wrapper">
+
+    <!-- IMAGEM DO PRÊMIO -->
+
+    <img
+      src="images/premio.png"
+      alt="Prêmio"
+      class="prize-image"
+    />
+
+    <!-- CANVAS -->
+
+    <canvas id="scratchCanvas"></canvas>
+
+  </div>
+
+  <!-- =====================================
+       RESET
+  ====================================== -->
+
+  <div id="resetBtn">
+
+    PRONTA PARA RASPAR
+
+  </div>
+
+  <!-- =====================================
+       MODAL
+  ====================================== -->
+
+  <div
+    id="winModal"
+    class="modal"
+  >
+
+    <div class="modal-content">
+
+      <!-- TOPO -->
+
+      <div class="modal-header">
+
+        <h2>
+
+          🎉 Parabéns!
+
+        </h2>
+
+        <span>
+
+          Você encontrou 3 vales raspadinhas
+
+        </span>
+
+      </div>
+
+      <!-- CONTEÚDO -->
+
+      <div class="modal-body">
+
+        <p>
+
+          Você ganhou
+          <strong>
+            3 Raspadinhas
+          </strong>
+
+        </p>
+
+<a href="/resgate.html" target="_top">
+  <button id="closeModal">
+    RESGATAR AGORA
+  </button>
+</a>
+
+      </div>
+
+    </div>
+
+  </div>
+  <!-- =========================================
+     MODAL BLOQUEIO
+========================================= -->
+
+<div id="lockModal" class="modal">
+
+  <div class="modal-content">
+
+    <!-- HEADER -->
+    <div class="modal-header">
+
+      <h2>
+        Compartilhe
+      </h2>
+
+      <span>
+        e desbloqueie sua raspadinha grátis
+      </span>
+
+    </div>
+
+    <!-- BODY -->
+    <div class="modal-body">
+
+      <p>
+        Envie para 3 amigos no WhatsApp para liberar sua participação.
+      </p>
+
+      <button id="closeLockModal">
+        Entendi
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+  <!-- =====================================
+       CONFETE
+  ====================================== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- =====================================
+       JS
+  ====================================== -->
+
+  <script src="js/script.js"></script>
+
+</body>
+
+</html>

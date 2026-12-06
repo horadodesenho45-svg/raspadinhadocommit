@@ -1,0 +1,180 @@
+<!-- index.html -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head><meta charset="utf-8">
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Raspadinha Premiada</title>
+
+  <!-- CSS -->
+  <link
+    rel="stylesheet"
+    href="css/stylescomprou-cacaaotesouro.css"
+  />
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1022268313561008');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1022268313561008&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+
+<body>
+  
+<!-- =====================================
+     STATUS
+===================================== -->
+
+<div class="scratch-status">
+
+  <div class="status-box">
+
+    <span class="status-label">
+      PRÊMIOS
+    </span>
+
+    <span
+      id="premiosContador"
+      class="status-value"
+    >
+      R$ 0
+    </span>
+
+  </div>
+
+  <div class="status-box">
+
+    <span class="status-label">
+      RASPADINHAS
+    </span>
+
+    <span
+      id="raspadinhasRestantes"
+      class="status-value"
+    >
+      0
+    </span>
+
+  </div>
+
+</div>
+  <!-- =====================================
+       RASPADINHA
+  ====================================== -->
+
+  <div class="scratch-wrapper">
+
+    <!-- IMAGEM DO PRÊMIO -->
+
+    <img
+      id="premioImagem"
+      src="images/roletapremio1.png"
+      alt="Prêmio"
+      class="prize-image"
+    />
+
+    <!-- CANVAS -->
+
+    <canvas id="scratchCanvas"></canvas>
+
+  </div>
+  <!-- =====================================
+       BOTÃO PRÓXIMA
+  ====================================== -->
+
+  <button id="nextScratchBtn">
+
+    PRÓXIMA RASPADINHA
+
+  </button>
+
+  <!-- =====================================
+       MODAL PRÊMIO
+  ====================================== -->
+
+  <div
+    id="winModal"
+    class="modal"
+  >
+
+    <div class="modal-content">
+
+      <!-- HEADER -->
+
+      <div class="modal-header">
+
+        <h2>
+
+          Encontrou 2 estrelas iguais
+
+        </h2>
+
+        <span>
+
+          Faltou apenas 1 estrela de R$ 500 Mil.
+
+        </span>
+
+      </div>
+
+      <!-- BODY -->
+
+      <div class="modal-body">
+
+        <p>
+
+          Não foi dessa vez, continue raspando
+          <strong>
+            
+          </strong>
+
+        </p>
+
+          <button id="closeModal">
+
+            Continuar
+
+          </button>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =====================================
+       CONFETE
+  ====================================== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- =====================================
+       JS
+  ====================================== -->
+
+  <script src="js/scriptcomprou15cacaaotesouro.js"></script>
+
+</body>
+
+</html>

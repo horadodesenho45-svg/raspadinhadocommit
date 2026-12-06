@@ -1,0 +1,59 @@
+/* ===== ESTILO PADRÃO CAIXA - BOTÃO CONTA MOBILE ===== */
+
+.header-box-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.conteudo-header-box {
+    display: flex;
+    align-items: center;
+}
+
+.conta-mobile {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background-color: #005CA3;  /* Azul CAIXA */
+    border-radius: 4px;
+    color: #FFFFFF !important;
+    font-family: 'CAIXA Regular', 'Open Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.conta-mobile i {
+    font-size: 18px;
+    color: #FFFFFF;
+}
+
+.conta-texto {
+    display: inline-block;
+}
+
+/* Efeito hover igual ao da CAIXA */
+.conta-mobile:hover {
+    background-color: #00407A;  /* Azul mais escuro */
+    text-decoration: none;
+    color: #FFFFFF;
+}
+
+/* Apenas ícone em telas muito pequenas (opcional) */
+@media (max-width: 480px) {
+    .conta-texto {
+        display: none;
+    }
+    
+    .conta-mobile {
+        padding: 8px 10px;
+    }
+    
+    .conta-mobile i {
+        font-size: 20px;
+        margin: 0;
+    }
+}
