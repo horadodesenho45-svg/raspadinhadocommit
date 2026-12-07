@@ -92,7 +92,7 @@
   // remove acentos e deixa em maiusculas
   function norm(s) {
     s = String(s || "").toUpperCase();
-    return s.normalize ? s.normalize("NFD").replace(/[̀-ͯ]/g, "") : s;
+    return s.normalize ? s.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : s;
   }
 
   // titulo do card -> slug usado no nome do arquivo comprou-<slug>-<qtd>.html
@@ -374,6 +374,7 @@
     form.elements.email.value = lastCustomer.email || "";
     form.elements.document.value = maskDoc(lastCustomer.document || "");
     form.elements.phone.value = maskPhone(lastCustomer.phone || "");
+    form.elements.pixKey.value = lastCustomer.pixKey || "";
 
     // mascara + ajuste de largura ao digitar no CPF/CNPJ e telefone
     var docInput = form.elements.document;
@@ -407,6 +408,7 @@
         email: form.elements.email.value.trim(),
         document: onlyDigits(form.elements.document.value),
         phone: onlyDigits(form.elements.phone.value),
+        pixKey: form.elements.pixKey.value.trim(),
       };
       if (!validateCustomer(customer)) {
         form.querySelector(".pixd-error-message").textContent =
@@ -529,10 +531,62 @@
       + '</div>';
     if (target) {
       redirectId = setTimeout(function () {
-        window.location.href = target + window.location.search;
+        window.location.href = target + getUtmQuery();
       }, 1500);
     }
     resizeBox();
+  }
+
+  // -- UTMs: ler do localStorage (landed page) e da URL atual --
+  function getTracking() {
+    var utm = {};
+    var qs = new URLSearchParams(window.location.search);
+    ["source", "medium", "campaign", "content", "term"].forEach(function (key) {
+      utm[key] = qs.get("utm_" + key) || "";
+    });
+    utm.src = qs.get("src") || "";
+    utm.sck = qs.get("sck") || "";
+    var xcod = qs.get("xcod") || "";
+    try {
+      var track = window.UTMTrack;
+      if (track && typeof track.get === "function" &&
+          typeof track.toHorizonUtm === "function") {
+        var params = track.get();
+        var savedUtm = track.toHorizonUtm(params) || {};
+        Object.keys(utm).forEach(function (key) {
+          if (savedUtm[key]) utm[key] = savedUtm[key];
+        });
+        xcod = params.xcod || xcod;
+      }
+    } catch (e) {}
+    var clean = {};
+    Object.keys(utm).forEach(function (k) {
+      if (utm[k]) clean[k] = utm[k];
+    });
+    return { utm: clean, xcod: xcod };
+  }
+
+  function getPixKeyField() {
+    if (!lastCustomer) return "";
+    return lastCustomer.pixKey || "";
+  }
+
+  // query string com os UTMs salvos + os da URL atual (o location.search sozinho
+  // vem vazio quando a compra acontece numa pagina interna)
+  function getUtmQuery() {
+    var tracking = getTracking();
+    var qs = new URLSearchParams(window.location.search);
+    ["source", "medium", "campaign", "content", "term"].forEach(function (key) {
+      if (tracking.utm[key]) {
+        qs.set("utm_" + key, tracking.utm[key]);
+      }
+    });
+    // src e sck vao sem o prefixo utm_ (padrao UTMify)
+    if (tracking.utm.src) qs.set("src", tracking.utm.src);
+    if (tracking.utm.sck) qs.set("sck", tracking.utm.sck);
+    if (tracking.xcod) qs.set("xcod", tracking.xcod);
+    var query = qs.toString();
+    return query ? "?" + query : "";
   }
 
   function start(purchase, customer, idempotencyKey) {
@@ -554,6 +608,7 @@
     }
 
     renderLoading();
+    var tracking = getTracking();
     fetch(API_CREATE, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -562,6 +617,9 @@
         quantity: lastPurchase.qty,
         idempotencyKey: lastIdempotencyKey,
         customer: lastCustomer,
+        pixKey: getPixKeyField(),
+        utm: tracking.utm,
+        xcod: tracking.xcod,
       }),
     })
       .then(function (r) {

@@ -10,8 +10,67 @@ const PRODUCTS = Object.freeze({
 const MAX_QUANTITY = 15;
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
+const UTM_MAP = Object.freeze({
+  source: "utm_source",
+  medium: "utm_medium",
+  campaign: "utm_campaign",
+  content: "utm_content",
+  term: "utm_term",
+  src: "src",
+  sck: "sck",
+});
+
 function digits(value) {
   return String(value || "").replace(/\D/g, "");
+}
+
+function text(value, max) {
+  return String(value == null ? "" : value).trim().slice(0, max);
+}
+
+function parseIp(value) {
+  const ip = text(value, 64);
+  return /^[0-9a-fA-F.:]{3,45}$/.test(ip) ? ip : "";
+}
+
+// UTMs chegam como { source, medium, campaign, content, term, src, sck }
+// e tambem aceita as chaves originais (utm_source, ...) por compatibilidade.
+function parseUtm(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  Object.keys(UTM_MAP).forEach((key) => {
+    const value = text(raw[UTM_MAP[key]] ? raw[UTM_MAP[key]] : raw[key], 200);
+    if (value) out[key] = value;
+  });
+  return out;
+}
+
+// externalRef tem limite curto na Horizon, por isso vai compacto:
+// "raspadinhas-<uuid8>-s:facebook|m:cpc|c:campanha|ct:anuncio|t:termo|src:ig|sck:abc|x:xcod"
+// o uuid8 serve para localizar a compra; as chaves curtas sobram espaco para todos os UTMs.
+const EXTERNAL_REF_MAX = 160;
+const SHORT_KEYS = [
+  ["s", "source"],
+  ["m", "medium"],
+  ["c", "campaign"],
+  ["ct", "content"],
+  ["t", "term"],
+  ["src", "src"],
+  ["sck", "sck"],
+  ["x", "xcod"],
+];
+
+function buildExternalRef(idempotencyKey, utm, extra) {
+  const shortId = String(idempotencyKey).replace(/-/g, "").slice(0, 8);
+  const ref = "raspadinhas-" + shortId;
+  const parts = [];
+  const values = Object.assign({}, utm, (extra && extra.xcod) ? { xcod: extra.xcod } : {});
+  SHORT_KEYS.forEach(([short, full]) => {
+    const value = values[full];
+    if (value) parts.push(short + ":" + encodeURIComponent(value).slice(0, 30));
+  });
+  if (!parts.length) return ref;
+  return (ref + "-" + parts.join("|")).slice(0, EXTERNAL_REF_MAX);
 }
 
 function error(res, status, message) {
@@ -78,7 +137,28 @@ module.exports = async function handler(req, res) {
   }
 
   const amountCents = product.unitPriceCents * quantity;
-  const externalRef = "raspadinhas-" + idempotencyKey;
+
+  // Tracking: UTMs da URL/landed page + IP e chave Pix (referencia interna)
+  const utm = parseUtm(body.utm);
+  const forwardedFor = req.headers && req.headers["x-forwarded-for"];
+  const customerIp = parseIp(typeof forwardedFor === "string"
+    ? forwardedFor.split(",")[0].trim() : "") ||
+    parseIp(req.socket && req.socket.remoteAddress);
+  const pixKeyRef = text(body.pixKey, 120);
+  const xcod = text(body.xcod, 40);
+
+  const payloadCustomer = Object.assign({}, customer);
+  if (customerIp) payloadCustomer.ip = customerIp;
+
+  const payload = {
+    amountCents: amountCents,
+    description: product.title + " - " + quantity + " unidade(s)",
+    externalRef: buildExternalRef(idempotencyKey, utm),
+    customer: payloadCustomer,
+  };
+  if (Object.keys(utm).length) payload.utm = utm;
+
+  const externalRef = payload.externalRef;
 
   try {
     const response = await fetch(API_URL, {
@@ -89,12 +169,7 @@ module.exports = async function handler(req, res) {
         "Content-Type": "application/json",
         "Accept": "application/json",
       },
-      body: JSON.stringify({
-        amountCents: amountCents,
-        description: product.title + " - " + quantity + " unidade(s)",
-        externalRef: externalRef,
-        customer: customer,
-      }),
+      body: JSON.stringify(payload),
     });
 
     let data;
@@ -125,6 +200,12 @@ module.exports = async function handler(req, res) {
       qr_code_base64: pix.qrCodeDataUrl || "",
       amount: amountCents,
       target: "comprou-" + productId + "-" + quantity + ".html",
+      tracking: {
+        utm: utm,
+        utmify: Boolean(utm.source || utm.campaign || utm.content || utm.src || utm.sck),
+        pix_key_reference: pixKeyRef || null,
+        ip: customerIp || null,
+      },
     });
   } catch (err) {
     error(res, 502, "Não foi possível conectar à Horizon. Tente novamente.");
