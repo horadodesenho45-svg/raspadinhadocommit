@@ -23,7 +23,8 @@
     + 'font-family:Arial,Helvetica,sans-serif;padding:16px;box-sizing:border-box}'
     + '.pixd-overlay.pixd-open{display:flex}'
     + '.pixd-box{background:#fff;width:100%;max-width:380px;max-height:calc(100vh - 32px);'
-    + 'overflow-y:auto;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.3)}'
+    + 'overflow-y:auto;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.3);'
+    + 'transition:max-height .2s ease}'
     + '.pixd-head{background:#0070af;color:#fff;padding:14px 18px;display:flex;'
     + 'align-items:center;justify-content:space-between}'
     + '.pixd-head h3{margin:0;font-size:16px;font-weight:bold;color:#fff !important}'
@@ -34,8 +35,9 @@
     + '.pixd-body{padding:18px;text-align:center}'
     + '.pixd-customer{padding:18px;text-align:left}'
     + '.pixd-customer label{display:block;margin:10px 0 5px;color:#444;font-size:13px;font-weight:bold}'
-    + '.pixd-customer input{width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;'
-    + 'box-sizing:border-box;font-size:14px}'
+    + '.pixd-customer input{width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:6px;'
+    + 'box-sizing:border-box;font-size:15px;line-height:1.2;transition:border-color .15s ease,box-shadow .15s ease}'
+    + '.pixd-customer input:focus{outline:none;border-color:#0070af;box-shadow:0 0 0 3px rgba(0,112,175,.15)}'
     + '.pixd-amount{font-size:26px;font-weight:bold;color:#0070af;margin:4px 0 2px}'
     + '.pixd-amount small{display:block;font-size:12px;color:#666;font-weight:normal}'
     + '.pixd-qr{margin:14px auto;width:200px;height:200px;border:1px solid #e2e2e2;'
@@ -256,6 +258,49 @@
     return "R$ " + (Number(amount) / 100).toFixed(2).replace(".", ",");
   }
 
+  // ---- mascaras (CPF/CNPJ e telefone) ----
+  function maskDoc(v) {
+    var d = onlyDigits(v).slice(0, 14);
+    if (d.length <= 11) {
+      return d
+        .replace(/(\d{3})(\d)/, "$1.$2")
+        .replace(/(\d{3})(\d)/, "$1.$2")
+        .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+    }
+    return d
+      .replace(/(\d{2})(\d)/, "$1.$2")
+      .replace(/(\d{3})(\d)/, "$1.$2")
+      .replace(/(\d{3})(\d)/, "$1.$2")
+      .replace(/(\d{4})(\d{1,2})$/, "$1-$2");
+  }
+
+  function maskPhone(v) {
+    var d = onlyDigits(v).slice(0, 11);
+    if (d.length <= 10) {
+      return d
+        .replace(/(\d{2})(\d)/, "($1) $2")
+        .replace(/(\d{4})(\d)/, "$1-$2");
+    }
+    return d
+      .replace(/(\d{2})(\d)/, "($1) $2")
+      .replace(/(\d{5})(\d)/, "$1-$2");
+  }
+
+  // ajusta o campo ao conteudo: cresce com o texto (ate o limite do modal)
+  // e nunca ultrapassa a largura disponivel. O modal acompanha a largura.
+  function autoSizeField(input) {
+    if (!input) return;
+    input.style.width = "100%";
+    input.style.maxWidth = "100%";
+  }
+
+  // reajusta o modal ao conteudo atual
+  function resizeBox() {
+    var box = overlay.querySelector(".pixd-box");
+    if (!box) return;
+    box.style.maxHeight = Math.max(260, window.innerHeight - 32) + "px";
+  }
+
   function validateCustomer(customer) {
     return Boolean(
       customer.name &&
@@ -284,6 +329,7 @@
       + '  <div class="pixd-spin"></div>'
       + '  Gerando seu PIX, aguarde...'
       + '</div>';
+    resizeBox();
   }
 
   function renderError(msg, retryWithNewKey) {
@@ -300,6 +346,7 @@
       start(lastPurchase, lastCustomer,
         retryWithNewKey ? createIdempotencyKey() : lastIdempotencyKey);
     });
+    resizeBox();
   }
 
   function renderCustomerForm() {
@@ -325,8 +372,34 @@
     var form = contentEl.querySelector("form");
     form.elements.name.value = lastCustomer.name || "";
     form.elements.email.value = lastCustomer.email || "";
-    form.elements.document.value = lastCustomer.document || "";
-    form.elements.phone.value = lastCustomer.phone || "";
+    form.elements.document.value = maskDoc(lastCustomer.document || "");
+    form.elements.phone.value = maskPhone(lastCustomer.phone || "");
+
+    // mascara + ajuste de largura ao digitar no CPF/CNPJ e telefone
+    var docInput = form.elements.document;
+    docInput.addEventListener("input", function () {
+      var pos = this.selectionStart;
+      var before = onlyDigits(this.value.slice(0, pos)).length;
+      this.value = maskDoc(this.value);
+      // reposiciona o cursor depois dos mesmos digitos
+      var idx = 0, seen = 0;
+      while (idx < this.value.length && seen < before) { if (/\d/.test(this.value[idx])) seen++; idx++; }
+      try { this.setSelectionRange(idx, idx); } catch (e) {}
+      autoSizeField(this);
+      resizeBox();
+    });
+    var phoneInput = form.elements.phone;
+    phoneInput.addEventListener("input", function () {
+      var pos = this.selectionStart;
+      var before = onlyDigits(this.value.slice(0, pos)).length;
+      this.value = maskPhone(this.value);
+      var idx = 0, seen = 0;
+      while (idx < this.value.length && seen < before) { if (/\d/.test(this.value[idx])) seen++; idx++; }
+      try { this.setSelectionRange(idx, idx); } catch (e) {}
+      autoSizeField(this);
+      resizeBox();
+    });
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var customer = {
@@ -343,6 +416,7 @@
       lastCustomer = customer;
       start(lastPurchase, lastCustomer, lastIdempotencyKey);
     });
+    resizeBox();
   }
 
   function renderCheckout(amountCents, data) {
@@ -403,6 +477,8 @@
       cd.innerText = mm + ":" + ss;
     }, 1000);
 
+    resizeBox();
+
     // polling de status
     startPolling(data.transaction_id, amountStr);
   }
@@ -456,6 +532,7 @@
         window.location.href = target + window.location.search;
       }, 1500);
     }
+    resizeBox();
   }
 
   function start(purchase, customer, idempotencyKey) {

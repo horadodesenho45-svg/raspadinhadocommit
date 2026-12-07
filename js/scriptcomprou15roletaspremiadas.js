@@ -80,7 +80,7 @@ const premios = {
 
   perda1: {
     imagem:
-      "images/roletapremio_perdeu1.png",
+      "images/roletapremio_perdeu1.webp",
 
     titulo:
       "Por pouco...",
@@ -96,7 +96,7 @@ const premios = {
 
   perda2: {
     imagem:
-      "images/roletapremio_perdeu2.png",
+      "images/roletapremio_perdeu2.webp",
 
     titulo:
       "Muito perto",
@@ -112,7 +112,7 @@ const premios = {
 
   premio2: {
     imagem:
-      "images/roletapremio1.png",
+      "images/roletapremio1.webp",
 
     titulo:
       "Você ganhou R$ 2,50",
@@ -128,7 +128,7 @@ const premios = {
 
   premio5: {
     imagem:
-      "images/roletapremio2.png",
+      "images/roletapremio2.webp",
 
     titulo:
       "Você ganhou R$ 5",
@@ -144,7 +144,7 @@ const premios = {
 
   premio10: {
     imagem:
-      "images/roletapremio3.png",
+      "images/roletapremio3.webp",
 
     titulo:
       "Você ganhou R$ 10",
@@ -160,7 +160,7 @@ const premios = {
 
   premio20: {
     imagem:
-      "images/roletapremio4.png",
+      "images/roletapremio4.webp",
 
     titulo:
       "Você ganhou R$ 20",
@@ -176,7 +176,7 @@ const premios = {
 
   premio50: {
     imagem:
-      "images/roletapremio5.png",
+      "images/roletapremio5.webp",
 
     titulo:
       "Você ganhou R$ 50",
@@ -192,7 +192,7 @@ const premios = {
 
   premio100: {
     imagem:
-      "images/roletapremio7.png",
+      "images/roletapremio7.webp",
 
     titulo:
       "Você ganhou R$ 100",

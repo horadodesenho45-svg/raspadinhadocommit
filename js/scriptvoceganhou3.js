@@ -37,21 +37,21 @@ const quantidade = parseInt(params.get("qtd")) || 3;
 
 const raspadinhas = [
   {
-    imagem: "images/roletavoceganhoupremio1.png",
+    imagem: "images/roletavoceganhoupremio1.webp",
     titulo: "Quase conseguiu",
     subtitulo: "Não foi dessa vez.",
     texto: "Você achou duas estrelas de 500 Mil, só faltou uma",
     valor: 0
   },
   {
-    imagem: "images/roletavoceganhoupremio1.png",
+    imagem: "images/roletavoceganhoupremio1.webp",
     titulo: "Quase conseguiu",
     subtitulo: "Não foi dessa vez.",
     texto: "Você achou duas estrelas de 500 Mil, só faltou uma.",
     valor: 0
   },
   {
-    imagem: "images/roletavoceganhoupremio2.png",
+    imagem: "images/roletavoceganhoupremio2.webp",
     titulo: "Você ganhou R$ 300",
     subtitulo: "Excelente raspadinha.",
     texto: "Continue jogando.",

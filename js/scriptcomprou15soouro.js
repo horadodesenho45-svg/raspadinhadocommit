@@ -87,7 +87,7 @@ const premios = {
 
   perda1: {
     imagem:
-      "images/soouropremio_perdeu1.png",
+      "images/soouropremio_perdeu1.webp",
 
     titulo:
       "Por pouco...",
@@ -103,7 +103,7 @@ const premios = {
 
   perda2: {
     imagem:
-      "images/soouropremio_perdeu2.png",
+      "images/soouropremio_perdeu2.webp",
 
     titulo:
       "Muito perto",
@@ -119,7 +119,7 @@ const premios = {
 
   premio2: {
     imagem:
-      "images/soouropremio1.png",
+      "images/soouropremio1.webp",
 
     titulo:
       "Você ganhou R$ 10",
@@ -135,7 +135,7 @@ const premios = {
 
   premio5: {
     imagem:
-      "images/soouropremio2.png",
+      "images/soouropremio2.webp",
 
     titulo:
       "Você ganhou R$ 5",
@@ -151,7 +151,7 @@ const premios = {
 
   premio10: {
     imagem:
-      "images/soouropremio3.png",
+      "images/soouropremio3.webp",
 
     titulo:
       "Você ganhou R$ 20",
@@ -167,7 +167,7 @@ const premios = {
 
   premio20: {
     imagem:
-      "images/soouropremio4.png",
+      "images/soouropremio4.webp",
 
     titulo:
       "Você ganhou R$ 15",
@@ -183,7 +183,7 @@ const premios = {
 
   premio50: {
     imagem:
-      "images/roletapremio5.png",
+      "images/roletapremio5.webp",
 
     titulo:
       "Você ganhou R$ 50",
@@ -199,7 +199,7 @@ const premios = {
 
   premio100: {
     imagem:
-      "images/roletapremio7.png",
+      "images/roletapremio7.webp",
 
     titulo:
       "Você ganhou R$ 100",
@@ -348,7 +348,7 @@ function atualizarImagemPremioAtual() {
 const coverImage = new Image();
 
 coverImage.src =
-  "images/bilhete-soouro-caixa-14out2024.png";
+  "images/bilhete-soouro-caixa-14out2024.webp";
 
 function criarCapa() {
 

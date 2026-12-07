@@ -87,7 +87,7 @@ const premios = {
 
   perda1: {
     imagem:
-      "images/cacapremio_perdeu1.png",
+      "images/cacapremio_perdeu1.webp",
 
     titulo:
       "Por pouco...",
@@ -103,7 +103,7 @@ const premios = {
 
   perda2: {
     imagem:
-      "images/cacapremio_perdeu2.png",
+      "images/cacapremio_perdeu2.webp",
 
     titulo:
       "Muito perto",
@@ -119,7 +119,7 @@ const premios = {
 
   premio2: {
     imagem:
-      "images/cacapremio1.png",
+      "images/cacapremio1.webp",
 
     titulo:
       "Você ganhou R$ 2,50",
@@ -135,7 +135,7 @@ const premios = {
 
   premio5: {
     imagem:
-      "images/cacapremio2.png",
+      "images/cacapremio2.webp",
 
     titulo:
       "Você ganhou R$ 5",
@@ -151,7 +151,7 @@ const premios = {
 
   premio10: {
     imagem:
-      "images/cacapremio3.png",
+      "images/cacapremio3.webp",
 
     titulo:
       "Você ganhou R$ 10",
@@ -167,7 +167,7 @@ const premios = {
 
   premio20: {
     imagem:
-      "images/cacapremio4.png",
+      "images/cacapremio4.webp",
 
     titulo:
       "Você ganhou R$ 20",
@@ -183,7 +183,7 @@ const premios = {
 
   premio50: {
     imagem:
-      "images/cacapremio5.png",
+      "images/cacapremio5.webp",
 
     titulo:
       "Você ganhou R$ 50",
@@ -199,7 +199,7 @@ const premios = {
 
   premio100: {
     imagem:
-      "images/cacapremio7.png",
+      "images/cacapremio7.webp",
 
     titulo:
       "Você ganhou R$ 100",
@@ -215,7 +215,7 @@ const premios = {
 
   premio155: {
     imagem:
-      "images/cacapremio8.png",
+      "images/cacapremio8.webp",
 
     titulo:
       "Você ganhou R$ 155",

@@ -76,7 +76,7 @@ coverImage.crossOrigin =
   "anonymous";
 
 coverImage.src =
-  "images/bilhete-trevo-da-sorte-14out2024.png";
+  "images/bilhete-trevo-da-sorte-14out2024.webp";
 
 // ======================================
 // INICIAR RASPADINHA

@@ -87,7 +87,7 @@ const premios = {
 
   perda1: {
     imagem:
-      "images/trevodasortepremio_perdeu1.png",
+      "images/trevodasortepremio_perdeu1.webp",
 
     titulo:
       "Por pouco...",
@@ -103,7 +103,7 @@ const premios = {
 
   perda2: {
     imagem:
-      "images/trevodasortepremio_perdeu2.png",
+      "images/trevodasortepremio_perdeu2.webp",
 
     titulo:
       "Muito perto",
@@ -119,7 +119,7 @@ const premios = {
 
   premio2: {
     imagem:
-      "images/trevodasortepremio1.png",
+      "images/trevodasortepremio1.webp",
 
     titulo:
       "Você ganhou R$ 10",
@@ -135,7 +135,7 @@ const premios = {
 
   premio5: {
     imagem:
-      "images/trevodasortepremio2.png",
+      "images/trevodasortepremio2.webp",
 
     titulo:
       "Você ganhou R$ 5",
@@ -151,7 +151,7 @@ const premios = {
 
   premio10: {
     imagem:
-      "images/trevodasortepremio3.png",
+      "images/trevodasortepremio3.webp",
 
     titulo:
       "Você ganhou R$ 20",
@@ -167,7 +167,7 @@ const premios = {
 
   premio20: {
     imagem:
-      "images/trevodasortepremio4.png",
+      "images/trevodasortepremio4.webp",
 
     titulo:
       "Você ganhou R$ 15",
@@ -183,7 +183,7 @@ const premios = {
 
   premio50: {
     imagem:
-      "images/trevodasortepremio_perdeu4.png",
+      "images/trevodasortepremio_perdeu4.webp",
 
     titulo:
       "Tente de novo",
@@ -199,7 +199,7 @@ const premios = {
 
   premio100: {
     imagem:
-      "images/trevodasortepremio_perdeu4.png",
+      "images/trevodasortepremio_perdeu4.webp",
 
     titulo:
       "Quase conseguiu...",

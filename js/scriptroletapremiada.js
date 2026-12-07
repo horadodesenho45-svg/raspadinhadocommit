@@ -34,13 +34,13 @@ const quantidade = parseInt(params.get("qtd")) || 3;
 ====================================== */
 
 const premios = [
-  { imagem: "images/roletapremio1.png", titulo: "Você ganhou R$ 2,50", subtitulo: "Prêmio instantâneo encontrado.", texto: "Continue raspando para ganhar mais.", valor: 2.5, chance: 35 },
-  { imagem: "images/roletapremio2.png", titulo: "Você ganhou R$ 5", subtitulo: "Símbolos premiados encontrados.", texto: "Boa sorte nas próximas raspadinhas.", valor: 5, chance: 25 },
-  { imagem: "images/roletapremio3.png", titulo: "Você ganhou R$ 10", subtitulo: "Excelente raspadinha.", texto: "Continue jogando.", valor: 10, chance: 15 },
-  { imagem: "images/roletapremio4.png", titulo: "Você ganhou R$ 20", subtitulo: "Prêmio bônus desbloqueado.", texto: "Continue raspando.", valor: 20, chance: 10 },
-  { imagem: "images/roletapremio5.png", titulo: "Você ganhou R$ 50", subtitulo: "Prêmio especial encontrado.", texto: "Parabéns.", valor: 50, chance: 7 },
+  { imagem: "images/roletapremio1.webp", titulo: "Você ganhou R$ 2,50", subtitulo: "Prêmio instantâneo encontrado.", texto: "Continue raspando para ganhar mais.", valor: 2.5, chance: 35 },
+  { imagem: "images/roletapremio2.webp", titulo: "Você ganhou R$ 5", subtitulo: "Símbolos premiados encontrados.", texto: "Boa sorte nas próximas raspadinhas.", valor: 5, chance: 25 },
+  { imagem: "images/roletapremio3.webp", titulo: "Você ganhou R$ 10", subtitulo: "Excelente raspadinha.", texto: "Continue jogando.", valor: 10, chance: 15 },
+  { imagem: "images/roletapremio4.webp", titulo: "Você ganhou R$ 20", subtitulo: "Prêmio bônus desbloqueado.", texto: "Continue raspando.", valor: 20, chance: 10 },
+  { imagem: "images/roletapremio5.webp", titulo: "Você ganhou R$ 50", subtitulo: "Prêmio especial encontrado.", texto: "Parabéns.", valor: 50, chance: 7 },
   { imagem: "images/roletapremio6.png", titulo: "Você ganhou 3 raspadinhas", subtitulo: "Bônus desbloqueado.", texto: "Você recebeu mais chances.", valor: 0, chance: 0 },
-  { imagem: "images/roletapremio7.png", titulo: "Você ganhou R$ 100", subtitulo: "Prêmio raro encontrado.", texto: "Continue tentando.", valor: 100, chance: 2 },
+  { imagem: "images/roletapremio7.webp", titulo: "Você ganhou R$ 100", subtitulo: "Prêmio raro encontrado.", texto: "Continue tentando.", valor: 100, chance: 2 },
   { imagem: "images/roletapremio8.png", titulo: "Você ganhou R$ 500", subtitulo: "Prêmio extremamente raro.", texto: "Incrível.", valor: 500, chance: 0.8 },
   { imagem: "images/roletapremio9.png", titulo: "Você ganhou R$ 1.000", subtitulo: "Prêmio máximo desbloqueado.", texto: "Você teve muita sorte.", valor: 1000, chance: 0.2 }
 ];
